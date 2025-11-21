@@ -1,0 +1,4 @@
+package com.beeknowledge.core.client.service.content;
+
+public class PostService {
+}

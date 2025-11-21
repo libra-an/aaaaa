@@ -1,0 +1,112 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.0'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'com.beeknowledge'
+version = '1.0.0'
+
+java {
+    sourceCompatibility = '17'
+}
+
+configurations {
+    compileOnly {
+        extendsFrom annotationProcessor
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot Starters
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.modelmapper:modelmapper:3.1.1'
+    // Spring Boot Actuator - Health check, metrics
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // MySQL Driver
+    runtimeOnly 'com.mysql:mysql-connector-j'
+    implementation 'com.github.ben-manes.caffeine:caffeine'
+    implementation 'org.springframework.boot:spring-boot-starter-mail'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // JWT - JSON Web Token
+    // io.jsonwebtoken:jjwt-api: API chính
+    // jjwt-impl: Implementation
+    // jjwt-jackson: JSON serialization
+    implementation 'io.jsonwebtoken:jjwt-api:0.12.3'
+    runtimeOnly 'io.jsonwebtoken:jjwt-impl:0.12.3'
+    runtimeOnly 'io.jsonwebtoken:jjwt-jackson:0.12.3'
+
+    // Lombok - Giảm boilerplate code (@Getter, @Setter, @Builder...)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // MapStruct - Object mapping (Entity <-> DTO)
+    // Optional: Có thể dùng manual mapping
+    implementation 'org.mapstruct:mapstruct:1.5.5.Final'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.5.5.Final'
+
+    // Springdoc OpenAPI - Swagger UI
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.3.0'
+
+    // Apache Commons - Utilities
+    implementation 'org.apache.commons:commons-lang3:3.14.0'
+    implementation 'commons-io:commons-io:2.15.1'
+
+    // Jackson - JSON processing (đã có trong spring-boot-starter-web nhưng khai báo explicit)
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+
+    // Development Tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Configuration Processor - Hỗ trợ autocomplete cho application.yml
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+
+    // H2 Database - Dùng cho testing
+    testRuntimeOnly 'com.h2database:h2'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Lombok + MapStruct configuration
+// Đảm bảo Lombok chạy trước MapStruct
+tasks.withType(JavaCompile) {
+    options.compilerArgs << '-Amapstruct.defaultComponentModel=spring'
+    options.compilerArgs << '-Amapstruct.unmappedTargetPolicy=IGNORE'
+}
+
+/**
+ * Các dependency chính:
+ *
+ * 1. spring-boot-starter-web: REST API, MVC
+ * 2. spring-boot-starter-data-jpa: JPA, Hibernate
+ * 3. spring-boot-starter-security: Security, authentication
+ * 4. spring-boot-starter-validation: @Valid, @NotNull...
+ * 5. mysql-connector-j: MySQL driver
+ * 6. jjwt: JWT token generation/validation
+ * 7. lombok: Reduce boilerplate (@Data, @Builder...)
+ * 8. mapstruct: Entity <-> DTO mapping
+ * 9. springdoc-openapi: Swagger UI documentation
+ * 10. commons-lang3: String utils, validation helpers
+ *
+ * Run commands:
+ * - ./gradlew build: Build project
+ * - ./gradlew bootRun: Run application
+ * - ./gradlew test: Run tests
+ * - ./gradlew clean: Clean build files
+ * - ./gradlew dependencies: Xem dependency tree
+ */

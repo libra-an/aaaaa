@@ -1,0 +1,181 @@
+package com.beeknowledge.core.profile.controller;//package com.tekseries.server.core.user.profile.controller;
+//import com.tekseries.server.core.user.login.model.response.UserResponse;
+//import com.tekseries.server.core.user.post.model.response.PostResponse;
+//import com.tekseries.server.core.user.profile.service.UserProfileService;
+//import com.tekseries.server.infrastructure.constant.MappingConstants;
+//import com.tekseries.server.repository.FollowRepository;
+//import com.tekseries.server.repository.UserRepository;
+//import com.tekseries.server.utils.PageableObject;
+//import com.tekseries.server.utils.ResponseObject;
+//import lombok.RequiredArgsConstructor;
+//import org.springframework.beans.factory.annotation.Autowired;
+//import org.springframework.data.domain.Page;
+//import org.springframework.http.ResponseEntity;
+//import org.springframework.security.core.annotation.AuthenticationPrincipal;
+//import org.springframework.web.bind.annotation.*;
+//
+//import java.util.List;
+//import java.util.Map;
+//
+//@RestController
+//@RequestMapping(MappingConstants.API_VERSION_PREFIX + "/users")
+//@RequiredArgsConstructor
+//public class UserProfileController {
+//
+//    private final UserProfileService userProfileService;
+//    @Autowired
+//    private UserRepository userRepository;
+//    @Autowired
+//    private FollowRepository followRepository;
+//
+//    /**
+//     * Lấy hồ sơ công khai của user
+//     * GET /api/v1/users/{username}/profile
+//     */
+//    @GetMapping("/{username}/profile")
+//    public ResponseEntity<ResponseObject<Map<String, Object>>> getPublicProfile(
+//            @PathVariable String username,
+//            @AuthenticationPrincipal String currentUserId
+//    ) {
+//        Map<String, Object> profile = userProfileService.getPublicProfile(username, currentUserId);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(profile, "Lấy thông tin hồ sơ thành công")
+//        );
+//    }
+//    @GetMapping("/{username}/posts")
+//    public ResponseEntity<ResponseObject<PageableObject<PostResponse>>> getUserPosts(
+//            @PathVariable String username,
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "10") int size
+//    ) {
+//        ResponseObject<PageableObject<PostResponse>> response = userProfileService.getSharedPosts(username, page, size);
+//        return ResponseEntity.ok(response);
+//    }
+//
+////    @GetMapping("/{username}/posts")
+////    public ResponseEntity<ResponseObject<Page<Post>>> getUserPosts(
+////            @PathVariable String username,
+////            @RequestParam(defaultValue = "0") int page,
+////            @RequestParam(defaultValue = "10") int size
+////    ) {
+////        Page<Post> posts = userProfileService.getUserPosts(username, page, size);
+////        return ResponseEntity.ok(
+////                new ResponseObject<>(posts, "Lấy danh sách bài viết thành công")
+////        );
+////    }
+//
+//    @PostMapping("/me/follow/{targetUserId}")
+//    public ResponseEntity<ResponseObject<Map<String, Object>>> followUserById(
+//            @PathVariable String targetUserId,
+//            @AuthenticationPrincipal String currentUserId
+//    ) {
+//        Map<String, Object> result = userProfileService.followUserById(currentUserId, targetUserId);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(result, "Đã theo dõi người dùng")
+//        );
+//    }
+//
+//    @DeleteMapping("/me/follow/{targetUserId}")
+//    public ResponseEntity<ResponseObject<Map<String, Object>>> unfollowUserById(
+//            @PathVariable String targetUserId,
+//            @AuthenticationPrincipal String currentUserId
+//    ) {
+//        Map<String, Object> result = userProfileService.unfollowUserById(currentUserId, targetUserId);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(result, "Đã bỏ theo dõi người dùng")
+//        );
+//    }
+//
+//    @GetMapping("/me/followers")
+//    public ResponseEntity<ResponseObject<Page<Map<String, Object>>>> getMyFollowers(
+//            @AuthenticationPrincipal String currentUserId,
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "20") int size
+//    ) {
+//        Page<Map<String, Object>> followers = userProfileService.getFollowersList(currentUserId, page, size);
+//        return ResponseEntity.ok(new ResponseObject<>(followers, "Lấy danh sách người theo dõi bạn thành công"));
+//    }
+//
+//    @GetMapping("/me/following")
+//    public ResponseEntity<ResponseObject<Page<Map<String, Object>>>> getMyFollowersfollowing(
+//            @AuthenticationPrincipal String currentUserId,
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "20") int size
+//    ) {
+//        Page<Map<String, Object>> followers = userProfileService.getFollowingList(currentUserId, page, size);
+//        return ResponseEntity.ok(new ResponseObject<>(followers, "Lấy danh sách người theo dõi bạn thành công"));
+//    }
+//
+//    @GetMapping("/{username}/followers")
+//    public ResponseEntity<ResponseObject<Page<Map<String, Object>>>> getFollowersByUsername(
+//            @PathVariable String username,
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "20") int size
+//    ) {
+//        Page<Map<String, Object>> followers = userProfileService.getFollowersListByUsername(username, page, size);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(followers, "Lấy danh sách người theo dõi thành công")
+//        );
+//    }
+//
+//    @GetMapping("/{username}/following")
+//    public ResponseEntity<ResponseObject<Page<Map<String, Object>>>> getFollowingByUsername(
+//            @PathVariable String username,
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "20") int size
+//    ) {
+//        Page<Map<String, Object>> following = userProfileService.getFollowingListByUsername(username, page, size);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(following, "Lấy danh sách người đang theo dõi thành công")
+//        );
+//    }
+//
+//    @GetMapping("/search")
+//    public ResponseEntity<ResponseObject<List<Map<String, Object>>>> searchUsers(
+//            @RequestParam String keyword,
+//            @AuthenticationPrincipal String currentUserId
+//    ) {
+//        List<Map<String, Object>> result = userProfileService.searchUsers(keyword, currentUserId);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(result, "Tìm kiếm người dùng thành công")
+//        );
+//    }
+//    @GetMapping("/profile/{username}")
+//    public ResponseEntity<ResponseObject<UserResponse>> getUserProfileByUsername(
+//            @PathVariable String username
+//    ) {
+//        UserResponse user = userProfileService.getUserProfileByUsername(username);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(user, "Lấy thông tin người dùng thành công")
+//        );
+//    }
+//
+//    @GetMapping("/{username}/contributions")
+//    public ResponseEntity<ResponseObject<Map<String, Object>>> getUserContributions(
+//            @PathVariable String username
+//    ) {
+//        Map<String, Object> contributions = userProfileService.getUserContributions(username);
+//        return ResponseEntity.ok(
+//                new ResponseObject<>(contributions, "Lấy thống kê đóng góp thành công")
+//        );
+//    }
+//    @GetMapping("/{username}/shared")
+//    public ResponseEntity<ResponseObject<PageableObject<PostResponse>>> getSharedPosts(
+//            @PathVariable String username,
+//            @RequestParam(defaultValue = "0") int page,
+//            @RequestParam(defaultValue = "10") int size
+//    ) {
+//        ResponseObject<PageableObject<PostResponse>> response = userProfileService.getSharedPosts(username, page, size);
+//        return ResponseEntity.ok(response);
+//    }
+//    @GetMapping("/me/is-following/{targetUserId}")
+//    public ResponseEntity<ResponseObject<Boolean>> checkIfFollowing(
+//            @PathVariable String targetUserId,
+//            @AuthenticationPrincipal String currentUserId
+//    ) {
+//        boolean isFollowing = userProfileService.isFollowing(currentUserId, targetUserId);
+//        return ResponseEntity.ok(new ResponseObject<>(isFollowing, "Kiểm tra trạng thái theo dõi thành công"));
+//    }
+//
+//
+//}
